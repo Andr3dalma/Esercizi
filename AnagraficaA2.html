@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Risultato Anagrafica</title>
+</head>
+<body>
+
+    <h2>Dati salvati:</h2>
+    <pre id="testoRisultato"></pre>
+
+    <br>
+    <a href="index.html">Torna indietro</a>
+
+    <script>
+        let dati = localStorage.getItem("anagrafica");
+        let output = document.getElementById("testoRisultato");
+
+        if (dati && dati.trim() !== "") {
+            output.textContent = dati;
+        } else {
+            output.textContent = "Nessun dato inserito.";
+        }
+    </script>
+
+</body>
+</html>
