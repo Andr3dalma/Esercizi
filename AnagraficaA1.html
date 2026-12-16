@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Inserimento Anagrafica</title>
+</head>
+<body>
+
+    <h2>Inserisci i dati dell'anagrafica</h2>
+
+    <input type="text" id="campoTesto" placeholder="Scrivi un dato (es. Mario Rossi)">
+    <button onclick="aggiungi()">Aggiungi</button>
+    <br><br>
+
+    <button onclick="vaiARisultato()">Stampa su seconda pagina</button>
+
+    <ul id="anteprima"></ul>
+
+    <script>
+        function aggiungi() {
+            let input = document.getElementById("campoTesto");
+            let valore = input.value;
+
+            if (valore !== "") {
+                let attuale = localStorage.getItem("anagrafica") || "";
+                attuale = attuale + valore + "\n";
+                localStorage.setItem("anagrafica", attuale);
+
+                let li = document.createElement("li");
+                li.textContent = valore;
+                document.getElementById("anteprima").appendChild(li);
+
+                input.value = "";
+            }
+        }
+
+        function vaiARisultato() {
+            window.location.href = "risultato.html";
+        }
+    </script>
+
+</body>
+</html>
