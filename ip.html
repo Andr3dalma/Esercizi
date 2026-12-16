@@ -15,7 +15,6 @@ IP:
 
 <br><br>
 
-Prefix Length:
 <input type="number" id="pl" value="24" min="0" max="32">
 
 <br><br>
@@ -35,7 +34,7 @@ function calcola() {
     let ip4 = document.getElementById("ip4").valueAsNumber;
     let pl = document.getElementById("pl").valueAsNumber;
 
-    // Converto i quattro numeri IP in binario
+    
     
     let numeri = [ip1, ip2, ip3, ip4];
 
@@ -69,7 +68,7 @@ function calcola() {
         }
     }
 
-    // Converto la maschera in decimale
+   
     let m1 = parseInt(bit.substring(0, 8), 2);
     let m2 = parseInt(bit.substring(8, 16), 2);
     let m3 = parseInt(bit.substring(16, 24), 2);
